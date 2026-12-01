@@ -4,6 +4,7 @@
     "is-unresolved",
     "mobile-toolbar-icons",
     "popover",
-    "readable-tables"
+    "readable-tables",
+    "wide-tables"
   ]
 }

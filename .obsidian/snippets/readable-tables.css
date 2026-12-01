@@ -8,8 +8,13 @@
   max-width: 100%;
 }
 
+/* Plain words wrap whole; only overflowing words break. */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) :is(th, td) {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
 /* "anywhere" lets paths and URLs shrink during automatic table sizing. */
-:is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) :is(th, td),
 :is(.markdown-rendered, .markdown-source-view.mod-cm6 .cm-table-widget) :is(th, td) :is(code, a) {
   overflow-wrap: anywhere;
   word-break: normal;

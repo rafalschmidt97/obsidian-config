@@ -1,0 +1,40 @@
+/*
+ * Wide tables: top-level tables can grow past the readable line width, up to
+ * --wide-table-max-width or the pane width, while text keeps its line width.
+ * A narrow table stays aligned with the text; a wide table is centred.
+ */
+body {
+  --wide-table-max-width: 1200px;
+}
+
+/* The pane is the reference width for the cqw units below. */
+.markdown-preview-view.is-readable-line-width,
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-scroller {
+  container-type: inline-size;
+}
+
+/*
+ * Negative margins grow the table block to min(pane, max width).
+ * Three columns: side gutters share the extra space, and the middle column
+ * is at least the text width and at most the table's natural width.
+ */
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer > .el-table {
+  margin-inline: calc(min(0px, (100% - min(100cqw, var(--wide-table-max-width))) / 2));
+  display: grid;
+  grid-template-columns: 1fr minmax(min(var(--file-line-width), 100%), max-content) 1fr;
+}
+
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer > .el-table > * {
+  grid-column: 2;
+}
+
+/* Live Preview: keep Obsidian's padding for the row and column drag handles. */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-content > .cm-table-widget {
+  margin-inline: calc(min(0px, (100% - min(100cqw, var(--wide-table-max-width))) / 2) - var(--size-4-4)) !important;
+  display: grid;
+  grid-template-columns: 1fr minmax(min(var(--file-line-width), 100%), max-content) 1fr;
+}
+
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-content > .cm-table-widget > .table-wrapper {
+  grid-column: 2;
+}
