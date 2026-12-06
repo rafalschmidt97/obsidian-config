@@ -214,8 +214,11 @@ test('transcript inherits area and updates reciprocal links',async()=>{
   assert.equal(f.files.get(j).fm.transcript,'[[Interview - Transcript]]');
 });
 test('date placeholder is filled in place without blank or duplicate daily notes',async()=>{
-  const f=fixture([['daily/2026-09-20.md','']]);await f.templater('daily/2026-09-20.md');
-  assert.equal(f.files.get('daily/2026-09-20.md').fm.category,'daily');
+  const f=fixture([['daily/2026-09-20.md',''],['_scripts/config/orgs.json','{"default":"personal"}']]);
+  await f.templater('daily/2026-09-20.md');
+  const daily=f.files.get('daily/2026-09-20.md');
+  assert.equal(daily.fm.category,'daily');
+  assert.match(daily.content,/^week:\n  - "\[\[2026-09-14--09-20 Personal\]\]"\n---$/m);
   assert.equal([...f.files.keys()].filter(p=>p.startsWith('daily/')&&p.endsWith('.md')).length,1);
 });
 test('area names are validated and archived profiles are not capture choices',async()=>{

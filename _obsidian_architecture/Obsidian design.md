@@ -344,7 +344,7 @@ the vault's private QuickAdd menu to the flows it supports. A former-org archive
 vault keeps the org as an ordinary top-level folder so its Bases render, and
 disables startup periodic creation in its QuickAdd settings.
 
-Daily notes are per vault: each lists only the weeks of its own orgs. Links never
+Daily notes link to the current week of the vault's default org. Links never
 cross vaults; a reference to another vault's note is plain text. Each vault runs
 its own Local REST API instance on distinct ports, so agents address one vault per
 endpoint.

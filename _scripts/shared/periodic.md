@@ -28,7 +28,10 @@ async function create(params,s,a) {
     if(!parsed) throw new Error('Invalid calendar date.');
     return parsed;
   }
-  const dailyAt=(day,open=true)=>write('Daily',`daily/${s.fmtLocal(day)}`,s.dailyValues(s.orgFolders(),day),open);
+  async function dailyAt(day,open=true) {
+    const selectedOrg=s.orgFolders().length ? await org() : null;
+    return write('Daily',`daily/${s.fmtLocal(day)}`,s.dailyValues(selectedOrg,day),open);
+  }
   const weeklyAt=(org,day,open=true)=>{const values=s.weeklyValues(org,day);return write('Weekly',`${org}/weekly/${values.filename}`,values,open);};
   async function monthlyReflection() {
     const selectedOrg=await org(),cap=s.capitalize(selectedOrg),r=s.previousMonthRange(new Date());

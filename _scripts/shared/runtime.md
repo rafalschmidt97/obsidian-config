@@ -152,10 +152,9 @@ function weeklyValues(org, anchor) {
   return { org, filename: name(range), start: range.start, end: range.end,
     previous: name(weekRange(offsetDays(range.monday, -7))), next: name(weekRange(offsetDays(range.monday, 7))) };
 }
-function dailyValues(orgs, anchor) {
-  const range = weekRange(anchor);
+function dailyValues(org, anchor) {
   return { date: fmtLocal(anchor), previous: fmtLocal(offsetDays(anchor, -1)), next: fmtLocal(offsetDays(anchor, 1)),
-    weekLines: orgs.map(org => `  - "[[${range.start}--${range.shortEnd} ${capitalize(org)}]]"`).join("\n") };
+    weekProperty: org ? `week:\n  - "[[${weeklyValues(org, anchor).filename}]]"` : "" };
 }
 
 function nearestContext(parts, marker, beforeIndex) {

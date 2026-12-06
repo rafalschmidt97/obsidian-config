@@ -3,8 +3,7 @@ category: daily
 date: {{date}}
 previous: "[[{{previous}}]]"
 next: "[[{{next}}]]"
-week:
-{{weekLines}}
+{{weekProperty}}
 ---
 ## Journals
 
