@@ -13,7 +13,7 @@ function flows(params,s,a) {
   const {app,quickAddApi:q}=params;
   const now=()=>q.date.now('YYYY-MM-DDTHH:mm');
   const stamp=()=>q.date.now('YYYY-MM-DD HH-mm');
-  const org=()=>s.chooseOrg(params);
+  const org=s.defaultOrg;
   const typeFor=ctx=>({person:'1-1',meeting:'meeting',project:'project',team:'team'}[ctx.kind]||'event');
   const fmLines=fields=>Object.entries(fields).map(([k,v])=>`${k}: ${JSON.stringify(v)}`).join('\n');
   function matches(f,ctx,type) {

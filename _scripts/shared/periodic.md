@@ -1,7 +1,7 @@
 module.exports={create};
 async function create(params,s,a) {
   const {app,quickAddApi:q}=params;
-  const org=()=>s.chooseOrg(params);
+  const org=s.defaultOrg;
   async function write(template,path,values,open=true) {
     let file=app.vault.getAbstractFileByPath(path+'.md');
     if(!file || !(await app.vault.read(file)).trim()) {

@@ -135,9 +135,8 @@ daily/  personal/  archive/  Empty placeholders showing the top-level layout
 
 Two automation layers work together:
 
-- **QuickAdd** owns explicit creation. You run a command, it asks a short chain
-  of questions (`org?`, `where?`, `title?`), then writes the file into the right
-  place with the right frontmatter.
+- **QuickAdd** owns explicit creation. It uses the vault's default org and asks
+  for capture details such as `where?` and `title?`. It writes the org to frontmatter.
 - **Templater** owns folder-click creation. When you make a new file inside a
   meaningful folder, an adapter infers the context and renders the matching
   template.
@@ -202,8 +201,8 @@ and Daily Notes, Templates, Properties, and Sync are all on.
 
 The scripts discover orgs from top-level folders, excluding `archive`, `daily`,
 and names starting with `_` or `.`. Create a folder for each org you use.
-The config controls picker priority and default selection; it does not create
-orgs or restrict discovery to a list:
+The config controls org order, default selection, and optional exclusions.
+It does not create orgs:
 
 ```bash
 cp _scripts/config/orgs.example.json _scripts/config/orgs.json
@@ -221,12 +220,13 @@ cp _scripts/config/orgs.example.json _scripts/config/orgs.json
 `orgs.example.json` if it is missing or cannot be parsed. Without either usable
 file, orgs sort alphabetically with `personal` last. With an `order` list,
 listed orgs come first; remaining orgs use that same fallback ordering.
+Use `"exclude": ["folder-name"]` to leave a top-level folder out of org discovery.
+The folder and its notes stay in the vault.
 
-Flows that use a default, such as Inbox and Open Weekly without an explicit org,
-select the configured `default` when its folder exists, otherwise the first
-discovered org (or `personal` if none exist). Other flows ask for an org unless the
-vault has only one. Personal capture flows deliberately target `personal/` and
-refuse to run in a vault without it.
+Flows use the configured `default` when its folder exists, otherwise the first
+discovered org (or `personal` if none exist). Explicit command settings and
+folder-click capture can supply an org. Reassigning a note keeps its source org.
+Personal capture flows target `personal/` and refuse to run in a vault without it.
 
 Templater folder rules are configured separately: update their path patterns when
 adding an org. Org settings are not the only local customization; meal-plan

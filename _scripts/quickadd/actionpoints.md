@@ -15,7 +15,7 @@ module.exports = Object.fromEntries(["entry", "actionPoints", "actionPointsAuto"
 }]));
 
 async function createFlows(shared) {
-const { runBackable, choose, orgFolders, ensureFolder, openFile, getFrontmatter, capitalize, notice, isArchived, fileLink } = shared;
+const { runBackable, choose, defaultOrg, orgFolders, ensureFolder, openFile, getFrontmatter, capitalize, notice, isArchived, fileLink } = shared;
 
 const IGNORED_STATUSES = new Set(["archived", "obsolete"]);
 
@@ -52,19 +52,14 @@ function tasksPathForOrg(org) { return `${org}/bases/${capitalize(org)} Tasks.md
 function priorityPathForOrg(org) { return `${org}/bases/${capitalize(org)} Priority.md`; }
 function wishlistPathForOrg(org) { return `${org}/bases/${capitalize(org)} Wishlist.md`; }
 
-// Manual flow: pick an org (or all), regenerate all three snapshots, then open one of Tasks /
-// Priority / Wishlist. "all" refreshes every active org and opens nothing. ← Back from the open
-// picker returns to the org picker via runBackable.
+// Refresh the default org, then offer to open one of its snapshots.
 async function actionPoints(params) {
   return await runBackable(async () => {
-    const orgs = orgFolders(params);
-    const scope = await choose(params, ["all", ...orgs], ["all", ...orgs], "org?", { back: false });
-    const targets = scope === "all" ? orgs : [scope];
-    for (const org of targets) await refreshViews(params, org);
-    notice(`Refreshed tasks + priority + wishlist for ${scope === "all" ? "all orgs" : scope}.`);
-    if (scope === "all") return null;
+    const scope = await defaultOrg();
+    await refreshViews(params, scope);
+    notice(`Refreshed tasks + priority + wishlist for ${scope}.`);
 
-    const view = await choose(params, ["tasks", "priority", "wishlist"], ["tasks", "priority", "wishlist"], "open?");
+    const view = await choose(params, ["tasks", "priority", "wishlist"], ["tasks", "priority", "wishlist"], "open?", { back: false });
     const path = view === "wishlist" ? wishlistPathForOrg(scope)
       : view === "priority" ? priorityPathForOrg(scope)
       : tasksPathForOrg(scope);

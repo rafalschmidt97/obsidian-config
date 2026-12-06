@@ -1,5 +1,5 @@
 {
-  "_comment": "Org priority for creation flows. Copy this file to orgs.json and set your own orgs. orgs.json is git-ignored so your real org names stay private; this example ships in the repo. 'order' pins org sort order in pickers (others fall back to alphabetical with 'personal' always last); 'default' is the fallback org when a flow is invoked without one. 'personal' is a normal org and can stay here.",
+  "_comment": "Copy this file to the ignored orgs.json for local settings. 'default' is the org used by capture. 'order' sets discovery order; unlisted orgs sort alphabetically, with 'personal' last. Optional 'exclude' lists top-level folders to skip.",
   "order": ["work", "personal"],
   "default": "work"
 }

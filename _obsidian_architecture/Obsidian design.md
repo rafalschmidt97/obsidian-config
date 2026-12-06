@@ -176,8 +176,9 @@ share flow contracts while retaining private org-specific shortcuts separately.
 
 ### Note and event capture
 
-Note: org -> where (Loose / Area / Project / Meeting / Person / Team) -> context -> title.
-Journal: org -> now/draft -> same context choices -> matching draft or title.
+Capture uses the vault's default org and stores it in frontmatter.
+Note: where (Loose / Area / Project / Meeting / Person / Team) -> context -> title.
+Journal: now/draft -> same context choices -> matching draft or title.
 
 Loose Note lands in `areas/loose/`; loose event in `areas/journal/`.
 Area entries land next to the profile. A selected person, project, team, or meeting
@@ -185,8 +186,8 @@ uses that context's folder and custom journal template. Contextual entries use t
 profile name as their default occurrence subject.
 
 Event is the ordinary journal type. No type or attendee prompt is added to this flow.
-Sport uses Health and asks only title. Reflection asks org, optional selected/new
-area or Loose, then title. Sport and Reflection never create or activate drafts.
+Sport uses Health and asks only title. Reflection asks for an area or Loose, then title.
+Sport and Reflection never create or activate drafts.
 Monthly Reflection remains the previous-month period review in `areas/journal/`.
 
 ### Draft lifecycle
@@ -249,7 +250,7 @@ trashes with confirmation, or moves it using the shared context resolver.
 Preserve body, aliases, created, and custom fields. Remove inbox type, obsolete topic,
 and the previous area; set destination relationships explicitly.
 
-Move / reassign operates on the active loose/area content note. Profiles and entries
+Move / reassign operates within the org of the active loose/area content note. Profiles and entries
 owned by project/meeting/team are blocked from independent relocation to avoid
 inconsistent relationships. Reassign such contexts deliberately as a folder and
 update their content together; automated bulk context reassignment is not implied.
@@ -278,6 +279,8 @@ Edit source tasks; snapshots never write checkbox changes back. Exclude `{org}/b
 from attachment-collecting plugins (Consistent Attachments and Links `excludePaths`:
 `/^[^\/]+\/bases\//`); otherwise every refresh copies each linked attachment again.
 Exclude `README.md` and `/^_/` as well, so the repo's own files are never collected.
+If the plugin reports "Note path is ignored" during startup, turn off its Auto
+Collect Attachments setting. Keep the exclusions and collect attachments manually.
 
 Periodic startup creates missing current daily/weekly notes, opens nothing, and
 never replaces user content. Metadata-dependent task startup waits for cache readiness.
@@ -314,8 +317,9 @@ imports, ESM imports, or top-level await in runtime modules.
 | templater/apply-templateq-folder-template.md | Thin Templater UI adapter |
 
 Runtime config is data, not hardcoded org identity. Org discovery uses top-level
-folders excluding infrastructure and archive. Config priority loads local orgs.json,
-then the generic example; remaining orgs sort alphabetically with personal last.
+folders excluding infrastructure, archive, and names in the optional `exclude` list.
+Config priority loads local orgs.json, then the generic example; remaining orgs sort
+alphabetically with personal last.
 Only eligible existing orgs are defaults. Area discovery uses profile metadata.
 
 ## Multiple vaults
@@ -333,7 +337,7 @@ go to the current folder); per-vault settings stay in ignored files: plugin
 `data.json`, hotkeys, QuickAdd and Templater settings and `_scripts/config/*.json`.
 Do not symlink between vaults; Obsidian does not support symlinks reliably with Sync.
 
-A vault with one org skips the org prompt. Personal-only flows (Sport, Meal Plan,
+Capture uses the default org without a prompt. Personal-only flows (Sport, Meal Plan,
 Book, Place, Trip, Invoice, Document, Setup personal areas) require a `personal/`
 org and fail without creating one. Inbox uses the configured default org. Trim
 the vault's private QuickAdd menu to the flows it supports. A former-org archive

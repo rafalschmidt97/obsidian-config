@@ -4,7 +4,7 @@ async function create(params,s,a) {
   const {app,quickAddApi:q}=params;
   const now=()=>q.date.now('YYYY-MM-DDTHH:mm');
   const date=()=>q.date.now('YYYY-MM-DD');
-  const org=()=>s.chooseOrg(params);
+  const org=s.defaultOrg;
   const lines=fields=>Object.entries(fields).map(([k,v])=>`${k}: ${JSON.stringify(v)}`).join('\n');
   async function write(template,ctx,name,values={},open=true) {
     const content=s.render(await s.readVaultFile(params,`_templates/${template}.md`),{org:ctx.org,created:now(),relationshipLines:lines(ctx.fields),...values});
@@ -105,7 +105,8 @@ async function create(params,s,a) {
     const fm=s.getFrontmatter(params,source)||{};
     if(!isInbox&&['area','person','team','project','meeting'].includes(fm.category)) throw new Error('Move the context folder, not its profile alone.');
     if(!isInbox&&(fm.project||fm.meeting||fm.team)) throw new Error('This entry belongs to a context. Reassign that context first.');
-    const selectedOrg=await org();
+    const selectedOrg=source.path.split('/')[0];
+    if(!s.orgFolders().includes(selectedOrg)) throw new Error('Open a note in an active org first.');
     const ctx=!isInbox&&fm.category==='document'?await documentContext(selectedOrg):await a.route(params,selectedOrg,fm.category==='journal'?'journal':'note');
     const title=await s.requiredInput(params,'title?');
     const desired=`${ctx.folder}/${s.safeFilename(title)}`;

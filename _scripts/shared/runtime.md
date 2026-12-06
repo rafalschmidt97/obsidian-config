@@ -14,6 +14,7 @@ async function loadModule(app, path) {
 async function create(app) {
   const config = await readConfig(app, "orgs");
   const order = Array.isArray(config.order) ? config.order : [];
+  const excluded = new Set(Array.isArray(config.exclude) ? config.exclude : []);
   const sortOrgNames = (a, b) => {
     const ai = order.indexOf(a), bi = order.indexOf(b);
     if (ai >= 0 || bi >= 0) return (ai < 0 ? Number.MAX_SAFE_INTEGER : ai) - (bi < 0 ? Number.MAX_SAFE_INTEGER : bi);
@@ -21,17 +22,13 @@ async function create(app) {
     return a.localeCompare(b);
   };
   const orgFolders = (params = { app }) => params.app.vault.getRoot().children
-    .filter(child => isFolder(child) && !/^[_.]/.test(child.name) && !["archive", "daily"].includes(child.name))
+    .filter(child => isFolder(child) && !/^[_.]/.test(child.name) &&
+      !["archive", "daily"].includes(child.name) && !excluded.has(child.name))
     .map(child => child.name).sort(sortOrgNames);
   const defaultOrg = async () => {
     const orgs = orgFolders();
     if (orgs.includes(config.default)) return config.default;
     return orgs[0] || "personal";
-  };
-  // A vault with a single org (e.g. a dedicated work vault) never asks which org.
-  const chooseOrg = async params => {
-    const orgs = orgFolders(params);
-    return orgs.length === 1 ? orgs[0] : await choose(params, orgs, orgs, "org?", { back: false });
   };
   // Personal-only flows (sport, meal plan, books, places, trips, invoices, documents, area setup)
   // never create a personal/ org in a vault that does not have one.
@@ -40,7 +37,7 @@ async function create(app) {
     return "personal";
   };
   return {
-    loadModule, orgFolders, defaultOrg, chooseOrg, personalOrg, sortOrgNames,
+    loadModule, orgFolders, defaultOrg, personalOrg, sortOrgNames,
     render, stripEmptyFrontmatterLines, readVaultFile, ensureFolder, uniqueMarkdownPath,
     openFile, openFileAtHeading, renameFile, safeFilename, cleanTopic, capitalize, isFolder, getFrontmatter,
     fmtLocal, fmt: fmtLocal, fmtMonth, offsetDays, weekRange, previousMonthRange,
